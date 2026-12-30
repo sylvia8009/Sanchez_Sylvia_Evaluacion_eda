@@ -7,9 +7,17 @@ public class OrganizadorCatalogo {
      * apoyandose en compareTo(...).
      */
     public void ordenarPorCodigo(LoteProducto[] catalogo) {
-        // TODO 1: Implemente aqui el ordenamiento ascendente del arreglo catalogo.
-        if (catalogo == null) {
+        if (catalogo == null || catalogo.length <= 1) {
             return;
+        }
+        for (int i = 1; i < catalogo.length; i++) {
+            LoteProducto actual = catalogo[i];
+            int j = i - 1;
+            while (j >= 0 && catalogo[j].compareTo(actual) > 0) {
+                catalogo[j + 1] = catalogo[j];
+                j--;
+            }
+            catalogo[j + 1] = actual;
         }
     }
 
@@ -19,9 +27,23 @@ public class OrganizadorCatalogo {
      * o -1 si no existe en el arreglo.
      */
     public int buscarPorCodigoBinaria(LoteProducto[] catalogoOrdenado, int codigoBuscado) {
-        // TODO 2: Implemente aqui la busqueda binaria con inicio, fin y medio.
-        if (catalogoOrdenado == null) {
+        if (catalogoOrdenado == null || catalogoOrdenado.length == 0) {
             return -1;
+        }
+        int inicio = 0;
+        int fin = catalogoOrdenado.length - 1;
+
+        while (inicio <= fin) {
+            int medio = inicio + (fin - inicio) / 2;
+            int codigoMedio = catalogoOrdenado[medio].getCodigo();
+
+            if (codigoMedio == codigoBuscado) {
+                return medio;
+            } else if (codigoMedio < codigoBuscado) {
+                inicio = medio + 1;
+            } else {
+                fin = medio - 1;
+            }
         }
         return -1;
     }
